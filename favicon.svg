@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120">
+  <!-- Dosta favicon: the leaf mark (DESIGN.md 8.1) on a rounded tile in the page colour, so the
+       gaps between the leaves blend in on any tab colour. The light colours are written on the
+       shapes; the dark ones follow the computer's setting. A favicon can't see the app's own
+       Light | Dark switch. This <style> is fine: index.html's CSP doesn't reach inside images. -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #0F1513; }
+      .gaps { stroke: #0F1513; }
+      .l2 { fill: #E3B847; }
+      .l3 { fill: #8DC66B; }
+      .l4 { fill: #6CC3A0; }
+    }
+  </style>
+  <defs>
+    <path id="leaf" d="M-12-20.78C-12.31-33.83-0.58-51.92 12.94-48.3A50 50 0 0 1 48.3-12.94C51.41-1.35 45.98 6.1 44.43 11.9C40 4 30.98-6.34 25.98-15C20.98-23.66-1.5-25.5-12-20.78Z"/>
+    <clipPath id="tip"><path d="M0 0L-34.4-49.2L25.4-54.4Z"/></clipPath>
+  </defs>
+  <rect class="tile" x="-60" y="-60" width="120" height="120" rx="26" fill="#F0E7D6"/>
+  <g class="gaps" stroke="#F0E7D6" stroke-width="2.5" stroke-linejoin="round">
+    <use href="#leaf" class="l1" fill="#F2C94C" transform="rotate(270)"/>
+    <use href="#leaf" class="l4" fill="#2E6B57" transform="rotate(180)"/>
+    <use href="#leaf" class="l3" fill="#6FA64B" transform="rotate(90)"/>
+    <use href="#leaf" class="l2" fill="#DDAE36"/>
+    <g clip-path="url(#tip)"><use href="#leaf" class="l1" fill="#F2C94C" transform="rotate(270)"/></g>
+  </g>
+</svg>

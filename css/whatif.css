@@ -1,0 +1,16 @@
+/* Dosta — What if (M4 part 1). */
+.toggles { margin: 16px 0 0; }
+
+.change-list, .even-list, .scenario-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.change-item, .even-item, .scenario-item {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px 16px; padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+
+.whatif-headline {
+  margin: 0 0 16px; padding: 16px 18px; border-radius: var(--radius);
+  background: var(--fern-tint); font-size: var(--text-l); font-weight: 700; line-height: 1.35;
+}
+.compare .is-better { color: var(--fern); font-weight: 700; }
+.compare .is-worse { color: var(--pohutukawa); font-weight: 700; }
+.whatif-actions { margin-top: 16px; }

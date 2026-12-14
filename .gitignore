@@ -1,0 +1,30 @@
+# Dosta public repository: only the app itself belongs here. It's made by build.py in the
+# private developer folder; don't edit it by hand. This list keeps developer files out.
+DESIGN.md
+HANDOVER.md
+TRANSLATING.md
+ABOUT.md
+build.py
+folder_structure.txt
+tools/
+dist/
+lang/notes.json
+lang/.source/
+lang/glossary/
+
+# Only the two wordmarks the README shows are public.
+brand/*
+!brand/dosta-wordmark-outlined.svg
+!brand/dosta-wordmark-dark-outlined.svg
+
+# Zips, backups of people's plans, and editor or system files
+*.zip
+dosta-backup-*.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*~
+*.bak
+*.swp
+.env

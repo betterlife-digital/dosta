@@ -1,0 +1,131 @@
+/* Dosta — phones, tablets and touch screens (DESIGN.md 4, 8.3, 8.6).
+   Loaded after the other screen styles, so its rules win where they overlap. Colours come only from the
+   tokens; sizes are in rem or em, except hairlines and 44 px touch targets. Breakpoints:
+   - 900 px: the menu moves to one row at the bottom (the rules themselves are in layout.css and chrome.css)
+   - 640 px: phones, where tables become cards and dialogs use the whole width
+   - touch screens of any size, through (pointer: coarse) */
+
+/* ---------- Everywhere ---------- */
+
+/* A long word, email address or link wraps instead of pushing the page sideways. */
+body { overflow-wrap: break-word; }
+
+/* Phone browsers grow and shrink their toolbars, and dvh is the height that's really visible.
+   Browsers without dvh skip these and keep the vh values in layout.css and components.css. */
+.shell { min-height: 100dvh; }
+.dialog { max-height: calc(100dvh - 48px); }
+
+/* Safari on iPhone and iPad centres the date inside a date box; line it up like the other boxes. */
+.input-date::-webkit-date-and-time-value { text-align: start; }
+
+/* Column names and the notes under amounts (bill names, price changes) may wrap when space is short,
+   so wide tables fit a tablet without sideways scrolling. */
+.data-table thead th, .data-table .cell-note { white-space: normal; }
+
+/* ---------- Tablets and phones: the one-row menu at the bottom ---------- */
+
+@media (max-width: 900px) {
+  /* Room for the iPhone home bar and, in landscape, the notch. */
+  .nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    overscroll-behavior-x: contain;
+  }
+
+  /* Faded ends show there's more menu to scroll to; site.js sets data-more="start end".
+     They stay at the edges while the row scrolls underneath, and taps go through them. */
+  .nav::before, .nav::after {
+    content: ""; position: sticky; z-index: 1; flex: none; width: 2.5rem;
+    pointer-events: none; opacity: 0; transition: opacity 0.15s;
+  }
+  .nav::before {
+    inset-inline-start: 0; margin-inline-end: -2.5rem;
+    background: linear-gradient(to right, var(--surface) 20%, transparent);
+  }
+  .nav::after {
+    inset-inline-end: 0; margin-inline-start: -2.5rem;
+    background: linear-gradient(to left, var(--surface) 20%, transparent);
+  }
+  :root[dir="rtl"] .nav::before { background: linear-gradient(to left, var(--surface) 20%, transparent); }
+  :root[dir="rtl"] .nav::after { background: linear-gradient(to right, var(--surface) 20%, transparent); }
+  .nav[data-more~="start"]::before, .nav[data-more~="end"]::after { opacity: 1; }
+
+  /* Pages leave room for the menu and the home bar, and keep clear of the notch in landscape. */
+  .page {
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+  .toasts { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Tablets in portrait (iPad and similar): a little more space at the sides. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .page {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media screen and (max-width: 640px) {
+  /* Dialogs use nearly the whole screen, and their buttons share the width. */
+  .dialog {
+    width: calc(100vw - 16px); max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px);
+  }
+  .dialog-form { padding: 18px 16px 20px; }
+  .dialog-title { font-size: var(--text-l); }
+  .dialog-actions .btn { flex: 1 1 8rem; }
+
+  /* Tables become one short card per row: the name on top, then each value under its column name
+     (data-label, set by the views). Printing isn't affected: these rules are for screens only. */
+  .table-stack thead {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .table-stack, .table-stack tbody, .table-stack tr, .table-stack th, .table-stack td { display: block; }
+  .table-stack tbody tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px;
+    padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .table-stack--3 tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .table-stack tbody th, .table-stack tbody td, .table-stack tbody .num {
+    min-width: 0; padding: 0; border: 0; white-space: normal; text-align: start;
+  }
+  .table-stack tbody th { grid-column: 1 / -1; font-weight: 700; }
+  .table-stack td::before {
+    content: attr(data-label); display: block; margin-bottom: 2px;
+    color: var(--ink-soft); font-size: var(--text-xs); font-weight: 400;
+  }
+  .table-stack td:empty { display: none; }
+  .table-stack .tag { margin-left: 0; margin-inline-start: 8px; }
+
+  /* The fridge sheet: the bills in each period get the card's full width. */
+  .table-stack td.fridge-bills-cell { grid-column: 1 / -1; }
+  .fridge-bills li { grid-template-columns: auto 5.5rem minmax(0, 1fr) auto; }
+
+  /* The calendar: the month name on its own line, the two buttons under it. */
+  .cal-nav { flex-wrap: wrap; }
+  .cal-title { flex: 1 1 100%; order: -1; }
+
+  /* The footer wraps without a dot at the start of a line. */
+  .footer-line { column-gap: 20px; }
+  .footer-item + .footer-item::before { content: none; }
+
+  /* The forecast chart is drawn at least 640 px wide and scrolls sideways; larger labels stay readable. */
+  .chart-label { font-size: 17px; }
+}
+
+/* ---------- Touch screens (phones, tablets, and laptops with touch) ---------- */
+
+@media (pointer: coarse) {
+  /* Everything that can be tapped is at least 44 px tall (DESIGN.md 8.3). */
+  .btn-small, .theme-option { min-height: 44px; }
+  .btn-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .check-row input, .radio-row input, .bill-row input { width: 24px; height: 24px; }
+  /* Taller tap areas for the footer links, without moving anything: inline padding doesn't change the line. */
+  .app-footer a { padding-block: 10px; }
+}

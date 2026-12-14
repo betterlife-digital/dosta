@@ -1,0 +1,32 @@
+  :root {
+    --paper: #0F1513;
+    --surface: #17201D;
+    --ink: #E8EFEC;
+    --ink-soft: #A9B7B2;
+    --line: #2A3632;
+    --fern: #6CC3A0;
+    --fern-strong: #8AD4B5;
+    --fern-tint: #1D3029;
+    --on-fern: #0F1513;
+    --kowhai: #F2C94C;
+    --kowhai-text: #F2C94C;
+    --kowhai-tint: #33290F;
+    --pohutukawa: #F08A80;
+    --on-pohutukawa: #0F1513;
+    --pohutukawa-tint: #3A1E1C;
+    --sky: #8EC1D9;
+    --sky-tint: #1B2A31;
+    --seg-bills: #6B7F78;
+    --seg-kept: #8EC1D9;
+    --seg-goals: #3F6B5B;
+    --seg-buffer: #3A4743;
+    --seg-spend: #6CC3A0;
+    --logo-1: #F2C94C;
+    --logo-2: #E3B847;
+    --logo-3: #8DC66B;
+    --logo-4: #6CC3A0;
+    --logo-gap: #0F1513;
+    --logo-ink: #6CC3A0;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --chart-bar: #5FA387;
+  }

@@ -1,0 +1,56 @@
+/* Dosta — the "Give with crypto" page (crypto.html). It has no menu, so it brings its own header
+   and spacing; everything else comes from the app's own styles. */
+
+.wallets-header {
+  max-width: var(--reading); margin: 0 auto;
+  padding: max(28px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px));
+}
+.wallets-brand { display: inline-block; color: var(--ink); text-decoration: none; }
+.wallets-main {
+  padding: 24px max(18px, env(safe-area-inset-right, 0px)) calc(96px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+}
+
+/* One row per coin: name, network, address and Copy on the left, the QR code on the right */
+.wallet-list { list-style: none; margin: 24px 0 32px; padding: 0; }
+.wallet-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 12px 24px; align-items: start;
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+}
+.wallet-item:first-child { border-top: 1px solid var(--line); }
+.wallet-name { margin: 0 0 4px; font-size: 1.0625rem; }
+.wallet-network { margin: 0 0 12px; font-weight: 700; }
+.wallet-note { margin: -6px 0 12px; }
+
+/* The address: the app's own font, which keeps look-alike characters (0 and O, l and 1) distinct */
+.wallet-address {
+  display: block; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  color: var(--ink); font-family: var(--font); font-size: var(--text-m); letter-spacing: 0.02em;
+  overflow-wrap: anywhere; word-break: break-all;
+  -webkit-user-select: all; user-select: all;
+}
+.wallet-item .button-row { margin-top: 12px; }
+
+/* QR codes stay dark on white in both Light and Dark, so every phone can scan them */
+.wallet-qr-box { padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--qr-paper); }
+.wallet-qr { display: block; width: 100%; height: auto; }
+.wallet-qr-paper { fill: var(--qr-paper); }
+.wallet-qr-ink { fill: var(--qr-ink); }
+
+.wallets-steps { padding-left: 22px; }
+.wallets-steps li + li { margin-top: 6px; }
+
+/* No menu at the bottom on this page, so toasts sit low */
+.wallets-page .toasts { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+
+@media (max-width: 600px) {
+  .wallet-item { grid-template-columns: minmax(0, 1fr); }
+  .wallet-qr-box { width: min(232px, 100%); }
+  .wallet-item .wallet-copy { width: 100%; }
+}
+
+@media print {
+  .wallets-header { padding-top: 0; }
+  .wallets-main { padding: 0; }
+  .wallet-item { break-inside: avoid; }
+}

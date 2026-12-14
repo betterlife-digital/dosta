@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Dosta, a private money planner. Copyright (C) 2026 Ian Grom.
+     Free software under the GNU Affero General Public License, version 3 only: see LICENSE and README.md.
+     The "Give with crypto" page, opened from Donate. Your addresses live in js/data/wallets.js. -->
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F0E7D6">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+<title>Give with crypto · Dosta</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" id="theme-dark" href="css/tokens-dark.css" media="screen and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/i18n.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/wallets.css">
+<link rel="stylesheet" href="css/print.css">
+<script src="js/theme.js"></script>
+</head>
+<body class="wallets-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-tight" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20H2.5z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></symbol>
+  <!-- The leaf mark (DESIGN.md 8.1), drawn exactly like brand/dosta-mark.svg. Colours come from
+       the --logo-* tokens through classes in chrome.css; the gaps are strokes in --logo-gap.
+       The last copy of leaf 1 is clipped to its tip, so that tip lies over leaf 2's base. -->
+  <defs>
+    <path id="logo-leaf" d="M-12-20.78C-12.31-33.83-0.58-51.92 12.94-48.3A50 50 0 0 1 48.3-12.94C51.41-1.35 45.98 6.1 44.43 11.9C40 4 30.98-6.34 25.98-15C20.98-23.66-1.5-25.5-12-20.78Z"/>
+    <clipPath id="logo-tip"><path d="M0 0L-34.4-49.2L25.4-54.4Z"/></clipPath>
+  </defs>
+  <symbol id="i-logo" viewBox="-54 -54 108 108">
+    <g class="logo-gaps" stroke-width="2.5" stroke-linejoin="round">
+      <use href="#logo-leaf" class="logo-l1" transform="rotate(270)"/>
+      <use href="#logo-leaf" class="logo-l4" transform="rotate(180)"/>
+      <use href="#logo-leaf" class="logo-l3" transform="rotate(90)"/>
+      <use href="#logo-leaf" class="logo-l2"/>
+      <g clip-path="url(#logo-tip)"><use href="#logo-leaf" class="logo-l1" transform="rotate(270)"/></g>
+    </g>
+  </symbol>
+  <!-- The wordmark (DESIGN.md 8.1): "dosta" in Atkinson Hyperlegible Next (the bundled ExtraBold cut),
+       as shapes from brand/dosta-wordmark-outlined.svg, with the leaf mark as its o and a yellow
+       full stop. It's a drawing, so a new app name would need a new wordmark. -->
+  <symbol id="i-wordmark" viewBox="26 54 362 102">
+    <g class="logo-ink">
+      <path d="m 55.16007,151.2 q -10.92,0 -17.88,-8.52 -6.84,-8.64 -6.84,-25.32 0,-16.8 6.96,-25.44 6.96,-8.64 18.24,-8.64 7.08,0 11.64,2.76 4.56,2.76 7.2,6.84 h 0.6 q -0.36,-1.92 -0.84,-5.52 -0.48,-3.72 -0.48,-7.56 v -21 h 17.88 V 150 h -13.68 l -3.48,-8.52 h -0.72 q -2.64,4.08 -7.08,6.96 -4.44,2.76 -11.52,2.76 z m 6.24,-14.28 q 7.44,0 10.44,-4.32 3,-4.44 3.12,-13.2 v -1.92 q 0,-9.6 -3,-14.64 -2.88,-5.04 -10.8,-5.04 -5.88,0 -9.24,5.16 -3.36,5.04 -3.36,14.64 0,9.6 3.36,14.52 3.36,4.8 9.48,4.8 z"/>
+      <path d="m 234.08,130.56 q 0,9.96 -7.08,15.36 -6.96,5.28 -20.88,5.28 -6.84,0 -11.76,-0.96 -4.92,-0.84 -9.84,-2.88 V 132.6 q 5.28,2.4 11.4,3.96 6.12,1.56 10.8,1.56 5.28,0 7.44,-1.56 2.28,-1.56 2.28,-4.08 0,-1.68 -0.96,-3 -0.84,-1.32 -3.84,-3 -3,-1.68 -9.36,-4.32 -6.12,-2.64 -10.08,-5.16 -3.96,-2.64 -5.88,-6.24 -1.92,-3.72 -1.92,-9.24 0,-9.12 7.08,-13.68 7.08,-4.56 18.84,-4.56 6.12,0 11.64,1.2 5.52,1.2 11.4,3.96 l -5.4,12.84 q -4.8,-2.04 -9.12,-3.36 -4.32,-1.44 -8.76,-1.44 -7.92,0 -7.92,4.32 0,1.56 0.96,2.88 1.08,1.2 3.96,2.64 3,1.44 8.76,3.84 5.64,2.28 9.72,4.8 4.08,2.4 6.24,6.12 2.28,3.6 2.28,9.48 z"/>
+      <path d="m 275.59997,136.92 q 3,0 5.76,-0.6 2.76,-0.6 5.52,-1.44 v 13.32 q -2.88,1.2 -7.2,2.04 -4.2,0.96 -9.24,0.96 -5.88,0 -10.56,-1.92 -4.56,-1.92 -7.32,-6.6 -2.64,-4.8 -2.64,-13.2 V 97.92 h -8.52 v -7.56 l 9.84,-6 5.16,-13.8 h 11.4 v 13.92 h 18.36 v 13.44 h -18.36 v 31.56 q 0,3.72 2.16,5.64 2.16,1.8 5.64,1.8 z"/>
+      <path d="m 326.95997,83.16 q 13.2,0 20.16,5.76 7.08,5.64 7.08,17.4 V 150 h -12.48 l -3.48,-8.88 h -0.48 q -4.2,5.28 -8.88,7.68 -4.68,2.4 -12.84,2.4 -8.76,0 -14.52,-5.04 -5.76,-5.16 -5.76,-15.72 0,-10.44 7.32,-15.36 7.32,-5.04 21.960,-5.52 l 11.4,-0.36 v -2.88 q 0,-5.16 -2.76,-7.56 -2.64,-2.4 -7.44,-2.4 -4.8,0 -9.36,1.44 -4.56,1.32 -9.12,3.36 l -5.88,-12.12 q 5.28,-2.76 11.64,-4.32 6.48,-1.56 13.44,-1.56 z m 2.52,36.72 q -8.64,0.24 -12,3.12 -3.36,2.88 -3.36,7.56 0,4.08 2.4,5.88 2.4,1.68 6.24,1.68 5.76,0 9.72,-3.36 3.96,-3.48 3.96,-9.72 v -5.4 z"/>
+    </g>
+    <use href="#i-logo" x="104.36" y="82.56" width="71.28" height="71.28"/>
+    <circle class="logo-l1" cx="373" cy="140" r="10"/>
+  </symbol>
+</svg>
+
+<header class="wallets-header">
+  <a class="wallets-brand" href="index.html">
+    <svg class="brand-wordmark" viewBox="0 0 362 102" aria-hidden="true" focusable="false"><use href="#i-wordmark"/></svg>
+    <span class="visually-hidden">Dosta</span>
+  </a>
+</header>
+
+<main id="main" class="main wallets-main" tabindex="-1">
+  <div class="page-narrow">
+    <h1>Give with crypto</h1>
+    <p class="lead">If you’d like to give in cryptocurrency, you can send it straight to one of the addresses below. Thank you for helping keep Dosta free.</p>
+
+    <div class="notice notice--tight" role="note">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tight"/></svg>
+      <div>
+        <p><strong>Please double-check before you send.</strong> Send each coin only on the network shown under its name. Coins sent on a different network, or to an address with a mistake in it, are lost for good, and nobody can get them back.</p>
+      </div>
+    </div>
+
+    <ul id="wallet-list" class="wallet-list"></ul>
+
+    <section class="section" aria-labelledby="wallets-how">
+      <h2 id="wallets-how" class="section-title">How to give safely</h2>
+      <ol class="wallets-steps">
+        <li>Scan the QR code with your wallet app, or press Copy address and paste it there</li>
+        <li>In your wallet, choose the network shown here</li>
+        <li>After pasting, check that the first and last few characters match the address on this page</li>
+        <li>If you’re unsure, send a small amount first</li>
+      </ol>
+    </section>
+
+    <div class="notice">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"/></svg>
+      <div><p>Please only give if you can comfortably spare it. The app stays free either way, and crypto donations can’t be refunded.</p></div>
+    </div>
+
+    <p class="muted">This page works without the internet. The QR codes are made on your own device, and nothing is sent anywhere.</p>
+    <p><a href="index.html#/donate">Back to Dosta</a></p>
+  </div>
+</main>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="js/core/ns.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/core/qr.js"></script>
+<script src="js/data/wallets.js"></script>
+<script src="js/ui/wallets-page.js"></script>
+</body>
+</html>

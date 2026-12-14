@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- Dosta, a private money planner. Copyright (C) 2026 Ian Grom.
+     Free software under the GNU Affero General Public License, version 3 only: see LICENSE and README.md. -->
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The colour phones and tablets give the browser bar. js/theme.js keeps it matching --paper. -->
+<meta name="theme-color" content="#F0E7D6">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+<title>Dosta</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" id="theme-dark" href="css/tokens-dark.css" media="screen and (prefers-color-scheme: dark)">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screens.css">
+<link rel="stylesheet" href="css/plan.css">
+<link rel="stylesheet" href="css/ahead.css">
+<link rel="stylesheet" href="css/data.css">
+<link rel="stylesheet" href="css/lock.css">
+<link rel="stylesheet" href="css/whatif.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/i18n.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/print.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="site.skip">Skip to content</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/></symbol>
+  <symbol id="i-tight" viewBox="0 0 24 24"><path d="M12 3.5L21.5 20H2.5z"/><path d="M12 10v4.5"/><path d="M12 17.5h.01"/></symbol>
+  <symbol id="i-short" viewBox="0 0 24 24"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <!-- The leaf mark (DESIGN.md 8.1), drawn exactly like brand/dosta-mark.svg. Colours come from
+       the --logo-* tokens through classes in chrome.css; the gaps are strokes in --logo-gap.
+       The last copy of leaf 1 is clipped to its tip, so that tip lies over leaf 2's base. -->
+  <defs>
+    <path id="logo-leaf" d="M-12-20.78C-12.31-33.83-0.58-51.92 12.94-48.3A50 50 0 0 1 48.3-12.94C51.41-1.35 45.98 6.1 44.43 11.9C40 4 30.98-6.34 25.98-15C20.98-23.66-1.5-25.5-12-20.78Z"/>
+    <clipPath id="logo-tip"><path d="M0 0L-34.4-49.2L25.4-54.4Z"/></clipPath>
+  </defs>
+  <symbol id="i-logo" viewBox="-54 -54 108 108">
+    <g class="logo-gaps" stroke-width="2.5" stroke-linejoin="round">
+      <use href="#logo-leaf" class="logo-l1" transform="rotate(270)"/>
+      <use href="#logo-leaf" class="logo-l4" transform="rotate(180)"/>
+      <use href="#logo-leaf" class="logo-l3" transform="rotate(90)"/>
+      <use href="#logo-leaf" class="logo-l2"/>
+      <g clip-path="url(#logo-tip)"><use href="#logo-leaf" class="logo-l1" transform="rotate(270)"/></g>
+    </g>
+  </symbol>
+  <!-- The wordmark (DESIGN.md 8.1): "dosta" in Atkinson Hyperlegible Next (the bundled ExtraBold cut),
+       as shapes from brand/dosta-wordmark-outlined.svg, with the leaf mark as its o and a yellow
+       full stop. It's a drawing, so a new app name would need a new wordmark. -->
+  <symbol id="i-wordmark" viewBox="26 54 362 102">
+    <g class="logo-ink">
+      <path d="m 55.16007,151.2 q -10.92,0 -17.88,-8.52 -6.84,-8.64 -6.84,-25.32 0,-16.8 6.96,-25.44 6.96,-8.64 18.24,-8.64 7.08,0 11.64,2.76 4.56,2.76 7.2,6.84 h 0.6 q -0.36,-1.92 -0.84,-5.52 -0.48,-3.72 -0.48,-7.56 v -21 h 17.88 V 150 h -13.68 l -3.48,-8.52 h -0.72 q -2.64,4.08 -7.08,6.96 -4.44,2.76 -11.52,2.76 z m 6.24,-14.28 q 7.44,0 10.44,-4.32 3,-4.44 3.12,-13.2 v -1.92 q 0,-9.6 -3,-14.64 -2.88,-5.04 -10.8,-5.04 -5.88,0 -9.24,5.16 -3.36,5.04 -3.36,14.64 0,9.6 3.36,14.52 3.36,4.8 9.48,4.8 z"/>
+      <path d="m 234.08,130.56 q 0,9.96 -7.08,15.36 -6.96,5.28 -20.88,5.28 -6.84,0 -11.76,-0.96 -4.92,-0.84 -9.84,-2.88 V 132.6 q 5.28,2.4 11.4,3.96 6.12,1.56 10.8,1.56 5.28,0 7.44,-1.56 2.28,-1.56 2.28,-4.08 0,-1.68 -0.96,-3 -0.84,-1.32 -3.84,-3 -3,-1.68 -9.36,-4.32 -6.12,-2.64 -10.08,-5.16 -3.96,-2.64 -5.88,-6.24 -1.92,-3.72 -1.92,-9.24 0,-9.12 7.08,-13.68 7.08,-4.56 18.84,-4.56 6.12,0 11.64,1.2 5.52,1.2 11.4,3.96 l -5.4,12.84 q -4.8,-2.04 -9.12,-3.36 -4.32,-1.44 -8.76,-1.44 -7.92,0 -7.92,4.32 0,1.56 0.96,2.88 1.08,1.2 3.96,2.64 3,1.44 8.76,3.84 5.64,2.28 9.72,4.8 4.08,2.4 6.24,6.12 2.28,3.6 2.28,9.48 z"/>
+      <path d="m 275.59997,136.92 q 3,0 5.76,-0.6 2.76,-0.6 5.52,-1.44 v 13.32 q -2.88,1.2 -7.2,2.04 -4.2,0.96 -9.24,0.96 -5.88,0 -10.56,-1.92 -4.56,-1.92 -7.32,-6.6 -2.64,-4.8 -2.64,-13.2 V 97.92 h -8.52 v -7.56 l 9.84,-6 5.16,-13.8 h 11.4 v 13.92 h 18.36 v 13.44 h -18.36 v 31.56 q 0,3.72 2.16,5.64 2.16,1.8 5.64,1.8 z"/>
+      <path d="m 326.95997,83.16 q 13.2,0 20.16,5.76 7.08,5.64 7.08,17.4 V 150 h -12.48 l -3.48,-8.88 h -0.48 q -4.2,5.28 -8.88,7.68 -4.68,2.4 -12.84,2.4 -8.76,0 -14.52,-5.04 -5.76,-5.16 -5.76,-15.72 0,-10.44 7.32,-15.36 7.32,-5.04 21.960,-5.52 l 11.4,-0.36 v -2.88 q 0,-5.16 -2.76,-7.56 -2.64,-2.4 -7.44,-2.4 -4.8,0 -9.36,1.44 -4.56,1.32 -9.12,3.36 l -5.88,-12.12 q 5.28,-2.76 11.64,-4.32 6.48,-1.56 13.44,-1.56 z m 2.52,36.72 q -8.64,0.24 -12,3.12 -3.36,2.88 -3.36,7.56 0,4.08 2.4,5.88 2.4,1.68 6.24,1.68 5.76,0 9.72,-3.36 3.96,-3.48 3.96,-9.72 v -5.4 z"/>
+    </g>
+    <use href="#i-logo" x="104.36" y="82.56" width="71.28" height="71.28"/>
+    <circle class="logo-l1" cx="373" cy="140" r="10"/>
+  </symbol>
+</svg>
+
+<div class="shell">
+  <nav class="nav" aria-label="Main" data-i18n-label="nav.main">
+    <a class="brand" href="#/today">
+      <svg class="brand-wordmark" viewBox="0 0 362 102" aria-hidden="true" focusable="false"><use href="#i-wordmark"/></svg>
+      <span class="brand-name visually-hidden" data-config="appName">Dosta</span>
+      <span class="brand-tag muted" data-i18n="app.tagline">Private money planner</span>
+    </a>
+    <ul class="nav-list">
+      <li><a href="#/today" data-route="today" data-i18n="nav.today">Today</a></li>
+      <li><a href="#/payday" data-route="payday" data-i18n="nav.payday">Payday plan</a></li>
+      <li><a href="#/bills" data-route="bills" data-i18n="nav.bills">Bills &amp; spending</a></li>
+      <li><a href="#/ahead" data-route="ahead" data-i18n="nav.ahead">Look ahead</a></li>
+      <li><a href="#/goals" data-route="goals" data-i18n="nav.goals">Goals</a></li>
+      <li><a href="#/whatif" data-route="whatif" data-i18n="nav.whatif">What if</a></li>
+      <li><a href="#/settings" data-route="settings" data-i18n="nav.settings">Settings</a></li>
+    </ul>
+    <p class="nav-group-label muted" id="nav-help-label" data-i18n="nav.helpInfo">Help and info</p>
+    <ul class="nav-list nav-list-secondary" aria-labelledby="nav-help-label">
+      <li><a href="#/guide" data-route="guide" data-i18n="nav.guide">User guide</a></li>
+      <li><a href="#/help" data-route="help" data-i18n="nav.help">Free money help</a></li>
+      <li><a href="#/about" data-route="about" data-i18n="nav.about">About</a></li>
+      <li><a href="#/donate" data-route="donate" data-i18n="nav.donate">Donate</a></li>
+    </ul>
+    <div class="theme-switch" role="group" aria-label="Colours" data-i18n-label="theme.group">
+      <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+        <span data-i18n="theme.light">Light</span>
+      </button>
+      <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="false">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+        <span data-i18n="theme.dark">Dark</span>
+      </button>
+    </div>
+    <svg class="nav-ring" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg>
+  </nav>
+  <div class="page">
+    <div id="banners" class="banners"></div>
+    <main id="main" class="main" tabindex="-1"></main>
+    <footer id="app-footer" class="app-footer"></footer>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+<script src="js/core/ns.js"></script>
+<script src="js/core/money.js"></script>
+<script src="js/core/dates.js"></script>
+<script src="js/core/schedule.js"></script>
+<script src="js/core/engine.js"></script>
+<script src="js/core/insights.js"></script>
+<script src="js/core/validate.js"></script>
+<script src="js/core/crypto.js"></script>
+<script src="js/core/whatif.js"></script>
+<script src="js/data/strings.js"></script>
+<script src="js/core/i18n.js"></script>
+<script src="lang/languages.js"></script>
+<script src="js/data/strings-setup.js"></script>
+<script src="js/data/strings-plan.js"></script>
+<script src="js/data/strings-ahead.js"></script>
+<script src="js/data/strings-data.js"></script>
+<script src="js/data/strings-lock.js"></script>
+<script src="js/data/strings-whatif.js"></script>
+<script src="js/data/strings-site.js"></script>
+<script src="js/data/strings-region.js"></script>
+<script src="js/data/strings-pay.js"></script>
+<script src="js/data/strings-extras.js"></script>
+<script src="js/data/strings-i18n.js"></script>
+<script src="js/data/config.js"></script>
+<script src="js/data/currencies.js"></script>
+<script src="js/data/guide.js"></script>
+<script src="js/data/templates.js"></script>
+<script src="js/data/demo.js"></script>
+<script src="js/data/store.js"></script>
+<script src="js/data/backup.js"></script>
+<script src="js/data/ics.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/router.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/ui/costs.js"></script>
+<script src="js/ui/forms.js"></script>
+<script src="js/ui/charts.js"></script>
+<script src="js/ui/site.js"></script>
+<script src="js/ui/views/welcome.js"></script>
+<script src="js/ui/views/today.js"></script>
+<script src="js/ui/views/bills.js"></script>
+<script src="js/ui/views/payday.js"></script>
+<script src="js/ui/views/goals.js"></script>
+<script src="js/ui/views/ahead.js"></script>
+<script src="js/ui/views/settings.js"></script>
+<script src="js/ui/views/settings-lock.js"></script>
+<script src="js/ui/views/settings-language.js"></script>
+<script src="js/ui/views/settings-currency.js"></script>
+<script src="js/ui/views/settings-costs.js"></script>
+<script src="js/ui/views/unlock.js"></script>
+<script src="js/ui/views/whatif.js"></script>
+<script src="js/ui/views/info.js"></script>
+<script src="js/ui/views/exports.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

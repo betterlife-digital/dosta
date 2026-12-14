@@ -1,0 +1,7 @@
+/* Dosta — print basics (the full payday plan and fridge sheet arrive in M3–M4). */
+@media print {
+  .nav, .toasts, .banners, .skip-link, button { display: none !important; }
+  .shell { display: block; }
+  .page { padding: 0; }
+  body { background: #FFFFFF; color: #000000; }
+}
