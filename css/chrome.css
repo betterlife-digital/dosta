@@ -5,7 +5,7 @@
 /* Brand */
 /* Brand: the wordmark, with the tagline underneath. To resize it, change only the width. */
 .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-decoration: none; }
-.brand-wordmark { display: block; width: 9.5rem; height: auto; aspect-ratio: 362 / 102; }
+.brand-wordmark { display: block; width: 9.7rem; height: auto; aspect-ratio: 857.42 / 237.61; }
 .brand-tag { font-size: var(--text-s); font-weight: 400; line-height: 1.2; }
 /* The leaf mark and the wordmark take their colours from the --logo-* tokens */
 .logo-l1 { fill: var(--logo-1); }
@@ -14,6 +14,8 @@
 .logo-l4 { fill: var(--logo-4); }
 .logo-gaps { stroke: var(--logo-gap); }
 .logo-ink { fill: var(--logo-ink); }
+.logo-disc { fill: var(--logo-disc); }
+.logo-on-disc { --logo-gap: var(--logo-disc); }   /* the wordmark's o: its gaps match the disc behind it */
 /* The leaf ring under the Light / Dark switch: decoration only. To resize it, change both sizes. */
 .nav-ring { display: block; width: 5rem; height: 5rem; margin: 28px auto 8px; }
 

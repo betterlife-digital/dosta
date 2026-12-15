@@ -1,14 +1,14 @@
 /* Dosta — base styles. */
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-next-regular.woff2") format("woff2");
+  src: url("../fonts/atkinson-next-regular.woff2?v=828f4525c7") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-next-bold.woff2") format("woff2");
+  src: url("../fonts/atkinson-next-bold.woff2?v=c88ff1b0c5") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

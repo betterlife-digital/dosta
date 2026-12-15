@@ -30,7 +30,8 @@
   --logo-3: #6FA64B;
   --logo-4: #2E6B57;
   --logo-gap: #F0E7D6;
-  --logo-ink: #2E6B57; /* the wordmark's letters */
+  --logo-disc: #F8F2E7; /* the disc behind the wordmark's o, as on the website */
+  --logo-ink: #0E3528; /* the wordmark's letters, as on the website */
   /* QR codes on crypto.html: always dark on white, in Light and Dark alike, so every phone can scan
      them. tokens-dark.css deliberately leaves these two alone. */
   --qr-ink: #18231F;

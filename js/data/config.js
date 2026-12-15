@@ -14,7 +14,7 @@
     copyrightYear: '2026',
     license: 'AGPL-3.0-only',   // see LICENSE; businesses can also buy a commercial licence (README)
 
-    website: 'https://dosta.org/',
+    website: 'https://dosta.nz/',
     repo: 'https://github.com/betterlife-digital/dosta',
     issues: 'https://github.com/betterlife-digital/dosta/issues',
 

@@ -114,7 +114,7 @@ Anyone, businesses included, may use Dosta under the AGPL, as long as they follo
 
 I can also make and look after a version of Dosta for your organisation, with your name, logo and colours, your own help contacts and any changes you need. This suits banks, credit unions, financial mentors and budgeting services, financial advisers and mortgage brokers.
 
-To ask about either, contact: **support@dosta.org**  <!-- Fill this in before publishing. -->
+To ask about either, contact: **support@dosta.nz**  <!-- Fill this in before publishing. -->
 
 ## Contributing
 

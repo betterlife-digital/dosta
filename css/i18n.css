@@ -2,7 +2,7 @@
    (only downloaded when such letters appear), and the language chooser on the welcome screen. */
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
-  src: url("../fonts/atkinson-next-latin-ext.woff2") format("woff2");
+  src: url("../fonts/atkinson-next-latin-ext.woff2?v=7dae0c6c66") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
