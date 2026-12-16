@@ -23,15 +23,16 @@
   var dataWrite = Promise.resolve();
   var snapWrite = Promise.resolve();
 
+  // The browser's storage, or null when it's blocked here (the app then says so and keeps working).
+  function usableStorage() {
+    var storage = window.localStorage;
+    var probe = 'dosta:probe';
+    storage.setItem(probe, '1');
+    storage.removeItem(probe);
+    return storage;
+  }
   var ls = (function () {
-    try {
-      var probe = 'dosta:probe';
-      window.localStorage.setItem(probe, '1');
-      window.localStorage.removeItem(probe);
-      return window.localStorage;
-    } catch (e) {
-      return null;
-    }
+    try { return usableStorage(); } catch (e) { return null; }
   })();
   var storageOk = !!ls;
 
@@ -46,7 +47,8 @@
   }
   function write(name, value) {
     if (!ls) return false;
-    try { ls.setItem(key(name), value); return true; } catch (e) { return false; }
+    try { ls.setItem(key(name), value); } catch (e) { return false; }   // full or blocked: callers check false
+    return true;
   }
   function remove(name) {
     if (!ls) return;
@@ -269,7 +271,7 @@
     var restored = copy.settings || {};
     var dates = [current.lastBackupAt, restored.lastBackupAt, backupDate]
       .filter(function (d) { return D.isValid(d); })
-      .sort();
+      .sort(D.compare);
     copy.settings = Object.assign({}, restored, {
       lastBackupAt: dates.length ? dates[dates.length - 1] : null,
       changesSinceBackup: backupDate ? 0 : (current.changesSinceBackup || 0) + 1

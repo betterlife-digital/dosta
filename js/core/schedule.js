@@ -160,7 +160,7 @@
       var key = D.monthKey(d);
       counts[key] = (counts[key] || 0) + 1;
     });
-    return Object.keys(counts).filter(function (key) { return counts[key] > usual; }).sort();
+    return Object.keys(counts).filter(function (key) { return counts[key] > usual; }).sort(D.compare);
   }
 
   // The last occurrence on or before spec.endsOn (null if the schedule doesn't end, or never starts).

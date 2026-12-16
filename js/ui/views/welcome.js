@@ -57,7 +57,10 @@
   function backButton(target, beforeLeave) {
     return h('button', {
       type: 'button', id: 'btn-back', class: 'btn btn-secondary', text: t('setup.back'),
-      onclick: function () { if (beforeLeave) beforeLeave(); go(target); }
+      onclick: function () {
+        if (beforeLeave) { beforeLeave(); }
+        go(target);
+      }
     });
   }
 

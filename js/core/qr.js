@@ -119,7 +119,11 @@
     bytes.forEach(function (b) { put(b, 8); });
     put(0, Math.min(4, capacity - bits.length));
     put(0, (8 - bits.length % 8) % 8);
-    for (var pad = 0xEC; bits.length < capacity; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var pad = 0xEC;
+    while (bits.length < capacity) {   // fill up with 0xEC and 0x11, taking turns
+      put(pad, 8);
+      pad ^= 0xEC ^ 0x11;
+    }
     var out = [];
     for (var i = 0; i < bits.length; i += 8) {
       var v = 0;
@@ -136,7 +140,11 @@
     var count = Math.floor(ver / 7) + 2;
     var step = Math.floor((ver * 8 + count * 3 + 5) / (count * 4 - 4)) * 2;
     var result = [6];
-    for (var pos = size - 7; result.length < count; pos -= step) result.splice(1, 0, pos);
+    var pos = size - 7;
+    while (result.length < count) {
+      result.splice(1, 0, pos);
+      pos -= step;
+    }
     return result;
   }
 
@@ -218,8 +226,9 @@
     var size = this.size;
     var i = 0;
     var total = codewords.length * 8;
-    for (var right = size - 1; right >= 1; right -= 2) {
-      if (right === 6) right = 5;
+    var right = size - 1;
+    while (right >= 1) {   // two columns at a time, from the right
+      if (right === 6) right = 5;   // step over the vertical timing pattern
       for (var vert = 0; vert < size; vert++) {
         for (var j = 0; j < 2; j++) {
           var x = right - j;
@@ -231,6 +240,7 @@
           }
         }
       }
+      right -= 2;
     }
   };
 
@@ -285,9 +295,11 @@
       return s;
     }
     function cell(get, i) { return i < 0 || i >= size ? 0 : (get(i) ? 1 : 0); }
-    for (var y = 0; y < size; y++) {
-      score += line(function (x) { return dark[y][x]; });
-      score += line(function (r) { return dark[r][y]; });
+    function row(y) { return function (x) { return dark[y][x]; }; }
+    function column(x) { return function (y) { return dark[y][x]; }; }
+    for (var n = 0; n < size; n++) {
+      score += line(row(n));
+      score += line(column(n));
     }
     for (var yy = 0; yy < size - 1; yy++) {
       for (var xx = 0; xx < size - 1; xx++) {

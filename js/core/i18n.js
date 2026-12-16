@@ -110,10 +110,9 @@
   function formatLocale(regionLocale) {
     var base = regionLocale;
     if (!base) {
-      try {
-        var s = BR.store && BR.store.get && BR.store.get();
-        base = s && s.settings && s.settings.locale;
-      } catch (e) { base = null; }
+      var s;
+      try { s = BR.store && BR.store.get && BR.store.get(); } catch (e) { s = null; }   // plan not readable yet: use the default below
+      base = s && s.settings && s.settings.locale;
     }
     base = base || 'en-NZ';
     if (active === 'en' || active === PSEUDO) return base;

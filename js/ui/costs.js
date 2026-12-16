@@ -18,7 +18,8 @@
   // { value, text } for a yearly cost, or null when no hourly pay is set.
   function hoursNumber(annualCents) {
     var rate = hourlyRate();
-    if (!rate || !(annualCents > 0)) return null;
+    var hasCost = annualCents > 0;   // false for 0, minus amounts and a missing amount
+    if (!rate || !hasCost) return null;
     var hours = annualCents / rate;
     var digits = hours < 10 ? 1 : 0;
     var shown = Math.round(hours * Math.pow(10, digits)) / Math.pow(10, digits);

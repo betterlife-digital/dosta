@@ -68,7 +68,6 @@
   function renderOverview(page, state, today, p) {
     var period = periodWord(state);
     var points = Charts.projection(p, state);
-    var R = state.settings.bufferCents || 0;
     var bonus = BR.insights.bonusPays(state, today);
 
     var chartSection = section('ahead-chart', points.length ? t('ahead.chartTitle') : t('ahead.chartTitlePlanOnly'));
@@ -196,7 +195,10 @@
 
     var events = {};
     var incomeTotal = 0, billTotal = 0;
-    function add(date, ev) { (events[date] = events[date] || []).push(ev); }
+    function add(date, ev) {
+      if (!events[date]) events[date] = [];
+      events[date].push(ev);
+    }
     state.incomes.forEach(function (inc) {
       var amount = BR.engine.incomeAmount(inc);
       S.dates(S.incomeSpec(inc), first, nextFirst).forEach(function (d) {
@@ -267,7 +269,7 @@
         h('thead', {}, h('tr', {}, headCells)),
         h('tbody', {}, rows))));
 
-    var agendaDays = Object.keys(events).sort();
+    var agendaDays = Object.keys(events).sort(D.compare);
     page.appendChild(h('div', { class: 'cal-agenda' },
       agendaDays.length
         ? agendaDays.map(function (iso) {

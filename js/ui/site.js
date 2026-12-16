@@ -36,12 +36,16 @@
     var footer = document.getElementById('app-footer');
     if (!footer) return;
     footer.textContent = '';
+    // The version, and Download (online) or Check for updates (downloaded copies), come from release.js.
+    var release = BR.release ? BR.release.footerItems() : [];
     var items = [
       h('span', { text: t('site.copyright', { year: cfg.copyrightYear, author: cfg.author }) }),
+      release[0],
       h('a', { href: '#/about', text: t('site.license') })
     ];
     if (cfg.website) items.push(externalLink(cfg.website, t('site.website')));
     if (cfg.repo) items.push(externalLink(cfg.repo, t('site.source')));
+    items = items.concat(release.slice(1)).filter(Boolean);
     footer.appendChild(h('p', { class: 'footer-line' }, items.map(function (el) {
       return h('span', { class: 'footer-item' }, el);
     })));
@@ -143,6 +147,7 @@
       translateStatic();
       fillBrand();
       buildFooter();
+      if (BR.release) BR.release.buildMenuButton();
       wireToggle();
       wireMenuRow();
     },

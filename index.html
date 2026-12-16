@@ -13,18 +13,19 @@
 <link rel="icon" href="favicon.svg?v=620b22a914" type="image/svg+xml">
 <link rel="stylesheet" href="css/tokens.css?v=d3ce702997">
 <link rel="stylesheet" id="theme-dark" href="css/tokens-dark.css?v=69cb1cc851" media="screen and (prefers-color-scheme: dark)">
-<link rel="stylesheet" href="css/base.css?v=070fbd97ff">
+<link rel="stylesheet" href="css/base.css?v=2a0b8981e3">
 <link rel="stylesheet" href="css/layout.css?v=1daf06e28b">
 <link rel="stylesheet" href="css/components.css?v=14fc99cddd">
 <link rel="stylesheet" href="css/screens.css?v=207bdb8ecf">
 <link rel="stylesheet" href="css/plan.css?v=6b99f6a8ff">
-<link rel="stylesheet" href="css/ahead.css?v=1e5e238ff9">
+<link rel="stylesheet" href="css/ahead.css?v=ec8e33a215">
 <link rel="stylesheet" href="css/data.css?v=2cd7544369">
 <link rel="stylesheet" href="css/lock.css?v=0607f0d400">
 <link rel="stylesheet" href="css/whatif.css?v=12109233c5">
 <link rel="stylesheet" href="css/chrome.css?v=32e82b7181">
 <link rel="stylesheet" href="css/extras.css?v=6dfff8dce2">
 <link rel="stylesheet" href="css/i18n.css?v=b9041b6bda">
+<link rel="stylesheet" href="css/release.css?v=6e53cf7327">
 <link rel="stylesheet" href="css/responsive.css?v=9fd5a2e85b">
 <link rel="stylesheet" href="css/print.css?v=52ab16f6d8">
 <script src="js/theme.js?v=dc72551a40"></script>
@@ -41,6 +42,8 @@
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11.5M7 10.5l5 5 5-5M4.5 20h15"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7M19.5 3.5v4.5H15"/></symbol>
   <!-- The leaf mark (DESIGN.md 8.1), drawn exactly like brand/dosta-mark.svg. Colours come from
        the --logo-* tokens through classes in chrome.css; the gaps are strokes in --logo-gap.
        The last copy of leaf 1 is clipped to its tip, so that tip lies over leaf 2's base. -->
@@ -122,14 +125,14 @@
 <script src="js/core/ns.js?v=90120c993b"></script>
 <script src="js/core/money.js?v=feff7e536b"></script>
 <script src="js/core/dates.js?v=ec86fde682"></script>
-<script src="js/core/schedule.js?v=378f5a2cf5"></script>
+<script src="js/core/schedule.js?v=2fef693766"></script>
 <script src="js/core/engine.js?v=7e588851a4"></script>
 <script src="js/core/insights.js?v=7f1f6e124d"></script>
 <script src="js/core/validate.js?v=f054b97ce1"></script>
 <script src="js/core/crypto.js?v=d6f7e13aed"></script>
 <script src="js/core/whatif.js?v=0f2a8f5864"></script>
 <script src="js/data/strings.js?v=427dace522"></script>
-<script src="js/core/i18n.js?v=9eec5dc0f8"></script>
+<script src="js/core/i18n.js?v=1b6b499702"></script>
 <script src="lang/languages.js?v=d7efff6009"></script>
 <script src="js/data/strings-setup.js?v=8de3a7684c"></script>
 <script src="js/data/strings-plan.js?v=14f5c9d9ee"></script>
@@ -142,27 +145,29 @@
 <script src="js/data/strings-pay.js?v=0df644c137"></script>
 <script src="js/data/strings-extras.js?v=b4f9ef5a31"></script>
 <script src="js/data/strings-i18n.js?v=59a9b5019e"></script>
+<script src="js/data/strings-release.js?v=3f11eaa7b0"></script>
 <script src="js/data/config.js?v=4e4eecd8a6"></script>
 <script src="js/data/currencies.js?v=6f263f0bfe"></script>
 <script src="js/data/guide.js?v=57a802e450"></script>
 <script src="js/data/templates.js?v=9817c76571"></script>
 <script src="js/data/demo.js?v=958cddb05c"></script>
-<script src="js/data/store.js?v=79ebd4b120"></script>
+<script src="js/data/store.js?v=09c6a045b9"></script>
 <script src="js/data/backup.js?v=9b66a4ed53"></script>
 <script src="js/data/ics.js?v=0be7547811"></script>
 <script src="js/ui/dom.js?v=dcbf5e6357"></script>
 <script src="js/ui/router.js?v=28a17c8d17"></script>
 <script src="js/ui/components.js?v=2809892de9"></script>
-<script src="js/ui/costs.js?v=9b4f3b39db"></script>
+<script src="js/ui/costs.js?v=80e66fdabc"></script>
 <script src="js/ui/forms.js?v=02fbaa673d"></script>
 <script src="js/ui/charts.js?v=64bd8170f5"></script>
-<script src="js/ui/site.js?v=b0cf1bbb3e"></script>
-<script src="js/ui/views/welcome.js?v=453ec0e3dc"></script>
+<script src="js/ui/release.js?v=4557be7da7"></script>
+<script src="js/ui/site.js?v=627fc21cdb"></script>
+<script src="js/ui/views/welcome.js?v=d8c2833fe7"></script>
 <script src="js/ui/views/today.js?v=e79f767a48"></script>
 <script src="js/ui/views/bills.js?v=62062e1ae4"></script>
 <script src="js/ui/views/payday.js?v=7ac0256398"></script>
 <script src="js/ui/views/goals.js?v=b5b4374a1c"></script>
-<script src="js/ui/views/ahead.js?v=68b0f2ceaa"></script>
+<script src="js/ui/views/ahead.js?v=0d7020713f"></script>
 <script src="js/ui/views/settings.js?v=b1c032a04d"></script>
 <script src="js/ui/views/settings-lock.js?v=0572e1e3f6"></script>
 <script src="js/ui/views/settings-language.js?v=0340dce783"></script>

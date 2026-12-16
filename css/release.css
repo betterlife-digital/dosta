@@ -1,0 +1,25 @@
+/* Dosta — Download and Check for updates (js/ui/release.js): the big button in the side menu and the
+   Updates page. The footer items use the footer's own styles in chrome.css. */
+
+/* The button in the side menu, between Help and info and the Light/Dark switch. Wide screens only:
+   on tablets and phones the menu is one row at the bottom, and the footer has the same link. */
+.nav-get { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.nav-get-button { width: 100%; gap: 6px; padding: 8px 10px; font-size: var(--text-s); text-align: center; }
+.nav-get-button .ext-mark { display: none; }   /* the button is narrow; screen readers still hear it opens the browser */
+.nav-get-note { margin: 6px 0 0; font-size: var(--text-s); text-align: center; }
+
+@media (max-width: 900px) {
+  .nav .nav-get { display: none; }
+}
+@media print {
+  .nav-get { display: none; }
+}
+
+/* The Back up now button in the toast after a download stays on one line. */
+.toast .btn-link { white-space: nowrap; }
+
+/* Updates page */
+.release-action { margin: 24px 0 32px; }
+.release-button { min-height: 52px; padding: 12px 24px; font-size: var(--text-l); }
+.release-steps { margin: 0 0 14px; padding-left: 1.5em; }
+.release-steps li + li { margin-top: 8px; }
