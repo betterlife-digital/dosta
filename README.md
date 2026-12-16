@@ -5,6 +5,17 @@
 
 # Dosta
 
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=betterlife-digital_dosta&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=betterlife-digital_dosta)
+
+
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=betterlife-digital_dosta&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=betterlife-digital_dosta)
+
+
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=betterlife-digital_dosta&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=betterlife-digital_dosta)
+
+
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=betterlife-digital_dosta&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=betterlife-digital_dosta)
+
 *A calm, private money planner that shows what's really left after the bills.*
 
 Dosta looks 13 months ahead at your pay, your bills and your everyday spending. Then it tells you, in one plain sentence, how much you can spend each day until payday, with every bill covered, including the big yearly ones.
