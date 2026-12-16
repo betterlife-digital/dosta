@@ -84,9 +84,9 @@
     whole = whole.replace(new RegExp(group, 'g'), '');
     if (!whole && frac === null) return fail('invalid', locale);
 
-    var units = whole ? parseInt(whole, 10) : 0;
+    var units = whole ? Number.parseInt(whole, 10) : 0;
     if (units > MAX_CENTS / 100) return fail('tooLarge', locale);
-    var cents = units * 100 + (frac ? parseInt((frac + '0').slice(0, 2), 10) : 0);
+    var cents = units * 100 + (frac ? Number.parseInt((frac + '0').slice(0, 2), 10) : 0);
     if (cents > MAX_CENTS) return fail('tooLarge', locale);
     return { ok: true, cents: cents };
   }

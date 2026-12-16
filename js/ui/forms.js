@@ -155,8 +155,8 @@
         return S.lastDate({ frequency: freq.input.value, start: s.start, anchorDay: s.anchor, endsOn: e });
       }
       var n = paysLeft.input.value.trim();
-      if (!/^\d+$/.test(n) || parseInt(n, 10) < 1) return null;
-      return S.nth(freq.input.value, s.start, s.anchor, parseInt(n, 10) - 1);
+      if (!/^\d+$/.test(n) || Number.parseInt(n, 10) < 1) return null;
+      return S.nth(freq.input.value, s.start, s.anchor, Number.parseInt(n, 10) - 1);
     }
 
     function syncEnds() {
@@ -236,10 +236,10 @@
         else value.endsOn = e;
       } else if (mode === 'count') {
         var n = paysLeft.input.value.trim();
-        if (!/^\d+$/.test(n) || parseInt(n, 10) < 1) setError(paysLeft, t('error.paymentsLeft'));
-        else if (value.nextDate) value.endsOn = S.nth(value.frequency, value.nextDate, value.anchorDay, parseInt(n, 10) - 1);
+        if (!/^\d+$/.test(n) || Number.parseInt(n, 10) < 1) setError(paysLeft, t('error.paymentsLeft'));
+        else if (value.nextDate) value.endsOn = S.nth(value.frequency, value.nextDate, value.anchorDay, Number.parseInt(n, 10) - 1);
       }
-      if (value.endsOn && value.isPrimary) value.gapWeeks = parseInt(gap.input.value, 10) || 0;
+      if (value.endsOn && value.isPrimary) value.gapWeeks = Number.parseInt(gap.input.value, 10) || 0;
 
       if (hasErrors(fields)) { focusFirstError(fields); return { ok: false }; }
       return { ok: true, value: value };
@@ -456,8 +456,8 @@
         else value.endsOn = e;
       } else if (mode === 'count') {
         var n = left.input.value.trim();
-        if (!/^\d+$/.test(n) || parseInt(n, 10) < 1) setError(left, t('error.paymentsLeft'));
-        else value.paymentsLeft = parseInt(n, 10);
+        if (!/^\d+$/.test(n) || Number.parseInt(n, 10) < 1) setError(left, t('error.paymentsLeft'));
+        else value.paymentsLeft = Number.parseInt(n, 10);
       }
 
       value.monthlyAmountsCents = null;

@@ -140,7 +140,8 @@
     var periods = [];
     var i = k;
     var start = next;
-    while (start < horizonEndIso && (maxPeriods == null || periods.length < maxPeriods)) {
+    var limit = maxPeriods == null ? Infinity : maxPeriods;
+    while (start < horizonEndIso && periods.length < limit) {
       var end = nth(spec.frequency, spec.start, spec.anchorDay, i + 1);
       periods.push({ start: start, end: end, days: D.daysBetween(start, end) });
       i++;

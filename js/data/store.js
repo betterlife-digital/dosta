@@ -100,6 +100,8 @@
   }
 
   // Never writes while a plan can't be opened or is still locked, so nothing gets overwritten by accident.
+  // persist() and writeSnapshots() never reject: a failed save is recorded inside them. Callers that
+  // don't need to wait mark that with void.
   function persist() {
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
     if (!ls || loadProblem || locked) return dataWrite;
@@ -124,7 +126,7 @@
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(persist, 250);
   }
-  function flush() { if (saveTimer) persist(); }
+  function flush() { if (saveTimer) void persist(); }
 
   // ---------- Safety copies ----------
 
@@ -157,7 +159,7 @@
   function addSnapshot(data, label) {
     var list = snapshots().slice();
     list.unshift({ date: D.today(), time: currentTime(), label: label || null, data: data });
-    writeSnapshots(list.slice(0, MAX_SNAPSHOTS));
+    void writeSnapshots(list.slice(0, MAX_SNAPSHOTS));
   }
 
   // A copy of the plan as it was before the first change of each day.
@@ -255,7 +257,7 @@
         if (loadProblem) keepUnreadable();
         loadProblem = null;
         state = result.data;
-        persist();
+        void persist();
         notify();
         return { ok: true, date: list[i].date };
       }
@@ -298,7 +300,7 @@
     if (loadProblem) keepUnreadable();
     loadProblem = null;
     state = V.emptyState(todayIso);
-    persist();
+    void persist();
     notify();
   }
 
@@ -350,7 +352,7 @@
   // Saves anything pending, then forgets the plan and the key until the password is entered again.
   function lockNow() {
     if (!lock) return Promise.resolve(false);
-    if (saveTimer) persist();
+    if (saveTimer) void persist();
     return Promise.all([dataWrite, snapWrite]).then(function () {
       lock = null;
       locked = true;

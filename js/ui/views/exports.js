@@ -124,7 +124,7 @@
       p.billsBeforePayday, p.goalsBeforePaydayCents,
       p.mode === 'balance' ? p.spendingMoneyCents : null, p.daysLeft)];
 
-    var f = isFinite(p.freePerPeriodExact) ? p.freePerPeriodExact : 0;
+    var f = Number.isFinite(p.freePerPeriodExact) ? p.freePerPeriodExact : 0;
     var lastCovered = p.payEnd ? p.payEnd.coveredPeriods : Infinity;
     p.periods.filter(function (per) { return per.start < until; }).forEach(function (per) {
       var free = per.index <= lastCovered ? f : 0;

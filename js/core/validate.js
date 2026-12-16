@@ -89,7 +89,7 @@
 
     function err(path, problem) { errors.push({ path: path, problem: problem }); }
     function isCents(v, allowNegative) {
-      return typeof v === 'number' && isFinite(v) && Math.floor(v) === v &&
+      return typeof v === 'number' && Number.isFinite(v) && Math.floor(v) === v &&
         (allowNegative || v >= 0) && Math.abs(v) <= Money.MAX_CENTS;
     }
     function isText(v, max) { return typeof v === 'string' && v.length <= max; }

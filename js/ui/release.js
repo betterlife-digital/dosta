@@ -74,7 +74,7 @@
   function compareVersions(a, b) {
     var x = String(a).split('.'), y = String(b).split('.');
     for (var i = 0; i < Math.max(x.length, y.length); i++) {
-      var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0);
+      var d = (Number.parseInt(x[i], 10) || 0) - (Number.parseInt(y[i], 10) || 0);
       if (d) return d < 0 ? -1 : 1;
     }
     return 0;
