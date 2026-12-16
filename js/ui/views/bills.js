@@ -1,7 +1,6 @@
 /* Dosta — Bills & spending: bills, everyday spending and pay (DESIGN.md 4.4). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, F = BR.forms, S = BR.schedule;
 
   var TABS = [

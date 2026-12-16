@@ -2,9 +2,8 @@
    before the page draws. Dark colours live in css/tokens-dark.css; this only decides when that file
    applies (screen only, so printing stays light). Both choices are kept apart from the plan: they
    apply on the lock screen too and aren't part of backups. */
+'use strict';
 (function () {
-  'use strict';
-
   var KEY = 'dosta:theme';
   var SIZE_KEY = 'dosta:text-size';
   var SIZES = ['normal', 'large', 'xlarge'];

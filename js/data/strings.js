@@ -1,7 +1,6 @@
 /* Dosta — all interface text (DESIGN.md 9.1). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var has = Object.prototype.hasOwnProperty;
 
   BR.strings = {

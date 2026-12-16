@@ -1,9 +1,8 @@
 /* Dosta — date-only helpers (DESIGN.md 6.6).
    Dates are 'YYYY-MM-DD' strings. Arithmetic uses whole UTC days,
    so daylight-saving changes can never shift a date. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var DAY_MS = 86400000;
   var ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
   var has = Object.prototype.hasOwnProperty;

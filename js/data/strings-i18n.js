@@ -1,7 +1,6 @@
 /* Dosta — text for languages, the menu in index.html, ordinals, amounts and help contacts. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'app.tagline': 'Private money planner',
     'app.pageTitle': '{page}: {app}',

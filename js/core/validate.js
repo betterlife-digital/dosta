@@ -1,7 +1,6 @@
 /* Dosta — data checks and migrations (DESIGN.md section 5). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var D = BR.dates, S = BR.schedule, Money = BR.money;
   var CURRENT_SCHEMA = 1;
   var APP_VERSION = '1.0.0';

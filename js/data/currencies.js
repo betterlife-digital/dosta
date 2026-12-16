@@ -1,8 +1,7 @@
 /* Dosta — currencies the app can show (DESIGN.md 8.4). The locale sets how amounts and
    dates look. Euros, pounds and other languages come with the language step. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   BR.currencies = [
     { code: 'NZD', locale: 'en-NZ' },
     { code: 'AUD', locale: 'en-AU' },

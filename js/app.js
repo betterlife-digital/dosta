@@ -1,7 +1,6 @@
 /* Dosta — start-up, app-wide banners and auto-lock. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t;
   var AUTO_LOCK_MS = 15 * 60 * 1000;
   var reminderDismissed = false;

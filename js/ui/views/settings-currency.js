@@ -1,7 +1,6 @@
 /* Dosta — Settings → Currency (DESIGN.md 8.4). Changes how amounts look, never their values. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, F = BR.forms, Money = BR.money;
 
   function find(code) { return BR.currencies.filter(function (c) { return c.code === code; })[0] || null; }

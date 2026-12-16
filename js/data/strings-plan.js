@@ -1,7 +1,6 @@
 /* Dosta — interface text for the Payday plan and Goals (M3 part 1). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'payday.titleToday': 'Payday: {date}',
     'payday.titlePeriod': 'This pay: {start} to {end}',

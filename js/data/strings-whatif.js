@@ -1,7 +1,6 @@
 /* Dosta — interface text for What if (M4 part 1), plus clearer safety-copy wording. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'settings.snapshotsTitle': 'Automatic safety copies',
     'settings.snapshotsText': 'These are not your backup files. Dosta keeps up to 7 copies of your plan inside this browser, made automatically before the first change each day and before big changes such as restoring a backup. If something goes wrong, you can step back to one of them.',

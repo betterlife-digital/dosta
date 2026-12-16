@@ -1,7 +1,6 @@
 /* Dosta — interface text for Look ahead and the Today strip (M3 part 2). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'today.paydayNotice': 'It\'s payday. Your plan for this pay is ready.',
     'today.paydayOpen': 'Open the payday plan',

@@ -1,7 +1,6 @@
 /* Dosta — the password lock section in Settings (DESIGN.md 7.5). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components;
 
   function section(id, title) {

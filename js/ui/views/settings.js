@@ -1,8 +1,7 @@
 /* Dosta — Settings: backups, password lock, restore, safety copies and plan settings
    (DESIGN.md 4.8, 7.4, 7.5). Other files can add sections by pushing a function onto BR.settingsExtras. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, D = BR.dates, B = BR.backup;
   var has = Object.prototype.hasOwnProperty;
   var SNAPSHOT_LABELS = { beforeRestore: 1, beforeDemo: 1, beforeStartOver: 1, beforeWhatIf: 1 };

@@ -1,7 +1,6 @@
 /* Dosta — true cost helpers: hours of work, price changes, seasonal amounts (DESIGN.md 2, 3.7, 4.4). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var t = BR.t, C = BR.components, D = BR.dates, S = BR.schedule;
 
   function settings() {

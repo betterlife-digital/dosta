@@ -1,8 +1,7 @@
 /* Dosta — calendar export (.ics, RFC 5545) (DESIGN.md 6.9).
    build() is pure and returns text; download() saves it as a file. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var D = BR.dates, S = BR.schedule, Money = BR.money;
 
   function escapeText(s) {

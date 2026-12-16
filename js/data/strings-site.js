@@ -1,7 +1,6 @@
 /* Dosta — text for the app frame, User guide, Free money help, About and Donate. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'nav.guide': 'User guide',
     'nav.help': 'Free money help',

@@ -1,8 +1,7 @@
 /* Dosta — SVG charts: the Look ahead chart and the Today horizon strip (DESIGN.md 6.7).
    Hand-built SVG, no libraries. Every chart has a text or table equivalent. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var NS = 'http://www.w3.org/2000/svg';
   var t = BR.t, C = BR.components, D = BR.dates, h = BR.dom.h;
   var monthFormatters = {};

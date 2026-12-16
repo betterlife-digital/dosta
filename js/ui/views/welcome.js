@@ -1,7 +1,6 @@
 /* Dosta — welcome and first-run setup (DESIGN.md 4.1). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, icon = BR.dom.icon, t = BR.t, C = BR.components, F = BR.forms;
   var D = BR.dates, S = BR.schedule, Money = BR.money;
 

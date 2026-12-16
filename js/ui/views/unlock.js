@@ -1,7 +1,6 @@
 /* Dosta — the unlock screen, shown while the plan is locked (DESIGN.md 7.5). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, icon = BR.dom.icon, t = BR.t, C = BR.components;
 
   function confirmForget(today) {

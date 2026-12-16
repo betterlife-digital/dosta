@@ -1,8 +1,7 @@
 /* Dosta — interface text for Settings, backups and restore (M5 part 1),
    plus clearer chart captions. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'today.stripBelow': 'Your balance drops below your safety buffer before payday on {date}, and reaches about {amount} by {lowDate}.',
     'today.stripBelowOnce': 'Your balance dips below your safety buffer before payday on {date}, to about {amount}.',

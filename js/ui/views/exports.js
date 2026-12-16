@@ -1,7 +1,6 @@
 /* Dosta — Fridge sheet (#/fridge) and calendar export, offered from Look ahead (DESIGN.md 6.8, 6.9). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, D = BR.dates, Money = BR.money;
 
   function byDate(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }

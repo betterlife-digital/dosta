@@ -1,7 +1,6 @@
 /* Dosta — Settings → Hours of work (DESIGN.md 3.7). Optional hourly pay after tax. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components;
 
   function section(state) {

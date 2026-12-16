@@ -1,7 +1,6 @@
 /* Dosta — form building blocks shared by setup and Bills & spending. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, D = BR.dates, S = BR.schedule, Money = BR.money;
 
   var BILL_FREQS = ['weekly', 'fortnightly', 'fourWeekly', 'monthly', 'twoMonthly', 'quarterly', 'sixMonthly', 'yearly', 'once'];

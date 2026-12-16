@@ -14,9 +14,8 @@
    - download: <website>download/<name>-<version>.zip, the zip build.py makes, as on the website
    - webApp:   <website>app/index.html
    Without a website, both fall back to the GitHub page of the newest release (<repo>/releases/latest). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, icon = BR.dom.icon, t = BR.t, cfg = BR.config;
   var VERSION = BR.validate.APP_VERSION;
   var VERSION_PATTERN = /^\d+(\.\d+){0,3}$/;

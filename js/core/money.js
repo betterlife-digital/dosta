@@ -1,13 +1,12 @@
 /* Dosta — money helpers (DESIGN.md 3.8).
    Stored amounts are always integer hundredths of the currency unit ("cents"), whatever the currency.
    Typing follows the language: 1,234.50 in English; 1.234,50 or 1 234,50 in much of Europe. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var MAX_CENTS = 1000000000; // 10,000,000.00
   var EPS = 1e-7;
   var LEADING = /^(?:NZD|AUD|USD|EUR|GBP|CAD|FJD|WST|TOP|PGK|SBD|VUV|XPF|NZ|AU|US|CA|FJ|WS|SI|SB|T)?\s*(?:[$€£¥]|VT|K)?\s*/i;
-  var TRAILING = /\s*(?:NZD|AUD|USD|EUR|GBP|CAD|FJD|WST|TOP|PGK|SBD|VUV|XPF|CFP|VT|F|€)$/i;
+  var TRAILING = /(?:NZD|AUD|USD|EUR|GBP|CAD|FJD|WST|TOP|PGK|SBD|VUV|XPF|CFP|VT|F|€)$/i;
   var DEFAULTS = {
     empty: 'Enter an amount.',
     negative: 'Amounts can\u2019t be negative.',
@@ -45,6 +44,13 @@
     return { ok: false, error: code, message: message };
   }
 
+  // Drops a currency code or sign typed after the number ("99 NZD", "1 500 VT"), and the spaces before it.
+  // Found first, then trimmed: a pattern that also matched the spaces would slow down on long runs of them.
+  function withoutTrailingCode(s) {
+    var found = TRAILING.exec(s);
+    return found ? s.slice(0, found.index).trimEnd() : s;
+  }
+
   // "1,234.50", "$1234", "NZ$99.9", "VT 1,500"; in other languages also "1.234,50" or "1 234,50" → { ok, cents }
   // A language's own thousands mark must group exactly three digits: misplaced marks are refused, not guessed.
   function parse(input, locale) {
@@ -53,7 +59,7 @@
     var s = String(input).trim();
     if (s === '') return fail('empty', locale);
     if (s.indexOf('-') !== -1 || s.charAt(0) === '(') return fail('negative', locale);
-    s = s.replace(LEADING, '').replace(TRAILING, '');
+    s = withoutTrailingCode(s.replace(LEADING, ''));
 
     var sep = separators(locale);
     var decimal = sep.decimal === ',' ? ',' : '.';

@@ -1,7 +1,6 @@
 /* Dosta — text for M4 part 2: price changes, seasonal amounts, hours of work, fridge sheet, calendar. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'bill.priceChange': 'Is this a price change?',
     'bill.priceChange.yes': 'Yes, the price changed',

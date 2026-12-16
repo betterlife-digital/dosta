@@ -1,7 +1,6 @@
 /* Dosta — text for the version number, the Download and Check for updates buttons, and the Updates page. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'nav.update': 'Updates',
 

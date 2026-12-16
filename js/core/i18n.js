@@ -3,9 +3,8 @@
    Other languages are packs in lang/, listed in lang/languages.js and loaded before the app starts.
    Loaded straight after strings.js, so every file that keeps a copy of BR.t gets this one.
    It also runs inside tools/i18n.mjs, so it never needs a page or storage just to load. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var KEY = 'dosta:language';
   var PSEUDO = 'en-XA';
   var has = Object.prototype.hasOwnProperty;

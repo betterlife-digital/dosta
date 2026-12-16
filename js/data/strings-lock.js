@@ -1,7 +1,6 @@
 /* Dosta — interface text for the password lock (M5 part 2). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'settings.snapshotItem': '{date} \u00b7 bills: {bills} \u00b7 goals: {goals}',
 

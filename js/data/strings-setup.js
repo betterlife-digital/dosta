@@ -1,7 +1,6 @@
 /* Dosta — interface text for setup and Bills & spending (M2 part 2). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'welcome.start': 'Set up my plan',
     'welcome.time': 'It takes about five minutes. Rough numbers are fine; you can change anything later.',

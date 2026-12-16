@@ -1,9 +1,8 @@
 /* Dosta — the "Give with crypto" page (crypto.html). Lists the addresses from js/data/wallets.js,
    each with a Copy button and a QR code made on this device by js/core/qr.js. Nothing is fetched or
    sent anywhere. The page is English only for now; its words are all in TEXT below. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h;
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var QUIET = 4;   // the light border every QR code needs, in modules

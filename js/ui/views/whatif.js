@@ -1,7 +1,6 @@
 /* Dosta — What if: try changes without touching the real plan (DESIGN.md 4.7). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, F = BR.forms, W = BR.whatif, Charts = BR.charts;
   var MAX_SCENARIOS = 3;
   var draft = { id: null, name: '', changes: [] };

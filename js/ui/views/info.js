@@ -1,7 +1,6 @@
 /* Dosta — User guide, Free money help, About and Donate pages. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, cfg = BR.config, I = BR.i18n;
 
   function ext(url, text, cls) { return BR.site.externalLink(url, text, cls); }

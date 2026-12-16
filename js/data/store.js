@@ -1,8 +1,7 @@
 /* Dosta — the store: state, autosave, safety copies, undo, restore and the optional
    password lock (DESIGN.md 5, 6.5, 7.4, 7.5). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var LOCKED_FORMAT = 'dosta-locked';
   var MAX_SNAPSHOTS = 7;
   var MAX_UNDO = 20;
@@ -418,11 +417,23 @@
 
   // ---------- Helpers for the screens ----------
 
+  // Ids only need to be unique on this device. Older browsers without randomUUID still have
+  // getRandomValues; the counter is a last resort that keeps ids unique within a visit.
+  var idCount = 0;
+  function randomPart() {
+    var c = window.crypto;
+    if (c && typeof c.randomUUID === 'function') return c.randomUUID();
+    idCount++;
+    if (c && typeof c.getRandomValues === 'function') {
+      return Array.prototype.map.call(c.getRandomValues(new Uint32Array(3)), function (n) {
+        return n.toString(36);
+      }).join('') + idCount.toString(36);
+    }
+    return Date.now().toString(36) + '-' + idCount.toString(36);
+  }
+
   function newId(prefixText) {
-    var rand = window.crypto && typeof window.crypto.randomUUID === 'function'
-      ? window.crypto.randomUUID()
-      : Math.random().toString(36).slice(2) + Date.now().toString(36);
-    return prefixText + '_' + rand;
+    return prefixText + '_' + randomPart();
   }
 
   function statusOf(v) { return typeof v === 'string' ? v : v && v.status; }

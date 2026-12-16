@@ -1,7 +1,6 @@
 /* Dosta — text for pay that ends (fixed-term work). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'income.ends': 'Does it end?',
     'income.ends.never': 'No, it keeps going',

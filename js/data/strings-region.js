@@ -1,7 +1,6 @@
 /* Dosta — text for the currency setting. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   Object.assign(BR.strings, {
     'currency.title': 'Currency',
     'currency.text': 'Choose the money you use. This changes how amounts are shown. It doesn\'t convert them.',

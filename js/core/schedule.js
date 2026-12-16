@@ -1,7 +1,6 @@
 /* Dosta — schedules: frequencies, occurrences and pay periods (DESIGN.md 3.2). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var D = BR.dates;
   var has = Object.prototype.hasOwnProperty;
 

@@ -1,7 +1,6 @@
 /* Dosta — Goals (DESIGN.md 4.6). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, F = BR.forms, S = BR.schedule, D = BR.dates, Money = BR.money;
   var fullFormatters = {};
 

@@ -1,8 +1,7 @@
 /* Dosta — hash routes (they work from local files). While the plan is locked,
    only the unlock screen is shown. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var has = Object.prototype.hasOwnProperty;
   var views = {};
   var container = null;

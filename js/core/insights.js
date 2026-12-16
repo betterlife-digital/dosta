@@ -1,8 +1,7 @@
 /* Dosta — insights built on the engine (DESIGN.md 3.7).
    Returns structured data; the screens turn it into sentences. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var D = BR.dates, S = BR.schedule, E = BR.engine, Money = BR.money;
 
   // Everything "How is this worked out?" needs for the Today number.

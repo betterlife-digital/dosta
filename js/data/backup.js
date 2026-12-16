@@ -1,7 +1,6 @@
 /* Dosta — backup files: plain and password-protected (DESIGN.md 7.4). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var V = BR.validate, D = BR.dates;
   var FORMAT = 'dosta-backup';
   var FORMAT_PROTECTED = 'dosta-backup-encrypted';

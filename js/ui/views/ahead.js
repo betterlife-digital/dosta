@@ -1,7 +1,6 @@
 /* Dosta — Look ahead: overview chart, table and calendar (DESIGN.md 4.5). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, S = BR.schedule, D = BR.dates, Charts = BR.charts;
 
   var TABS = [

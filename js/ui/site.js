@@ -1,8 +1,7 @@
 /* Dosta — app frame: menu text, brand, footer, Light/Dark switch and the Appearance setting.
    init() runs at start-up, once the language has loaded. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, cfg = BR.config, T = window.DostaTheme;
   BR.theme = T;
 

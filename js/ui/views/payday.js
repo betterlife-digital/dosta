@@ -1,7 +1,6 @@
 /* Dosta — Payday plan (DESIGN.md 4.3). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, F = BR.forms, S = BR.schedule, D = BR.dates, Money = BR.money;
 
   function find(list, id) { return list.filter(function (x) { return x.id === id; })[0] || null; }

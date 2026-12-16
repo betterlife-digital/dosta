@@ -1,8 +1,7 @@
 /* Dosta — example plan, dated relative to today so it always works.
    Names come from the bill templates, so the example appears in the chosen language. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var D = BR.dates, S = BR.schedule;
 
   function text(key, english) { return BR.i18n ? BR.i18n.text(key, english) : english; }

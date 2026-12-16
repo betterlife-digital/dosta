@@ -10,9 +10,8 @@
 
    To remove a coin, delete its line. To add one, copy a line and change it.
    The "PASTE-YOUR-?" addresses are placeholders: build.py won't make a release while any are left. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   BR.wallets = [
     {
       name: 'Private Bitcoin', symbol: 'BTC', network: 'Bitcoin',

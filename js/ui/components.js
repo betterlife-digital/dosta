@@ -1,7 +1,6 @@
 /* Dosta — shared UI pieces. Formatting follows the language and region (DESIGN.md 9.4). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, icon = BR.dom.icon, t = BR.t, D = BR.dates, Money = BR.money, I = BR.i18n;
 
   function settings() {

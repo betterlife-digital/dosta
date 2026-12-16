@@ -1,7 +1,6 @@
 /* Dosta — Today screen (DESIGN.md 4.2). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, S = BR.schedule, D = BR.dates;
   var lastHeadline = null;
 

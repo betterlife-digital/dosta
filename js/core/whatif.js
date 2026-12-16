@@ -1,8 +1,7 @@
 /* Dosta — What if: apply trial changes to a copy of the plan (DESIGN.md 4.7).
    Pure functions: the real plan is never changed here. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var D = BR.dates, S = BR.schedule;
   var TYPES = ['removeBill', 'billAmount', 'billDay', 'addBill', 'payAmount', 'everydayAmount', 'pauseGoals', 'essentialsOnly'];
 

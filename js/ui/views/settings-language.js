@@ -1,8 +1,7 @@
 /* Dosta — Settings → Language (DESIGN.md 9.4). Changing it reloads the app in the new language.
    Hidden while English is the only language. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var h = BR.dom.h, t = BR.t, C = BR.components, F = BR.forms, I = BR.i18n;
 
   function label(l) {

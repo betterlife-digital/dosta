@@ -3,9 +3,8 @@
 
    BR.qr.make(text, level) returns { size, dark(x, y) } for the smallest version that fits.
    level is 'L', 'M' (the default), 'Q' or 'H': how much of the code can be damaged and still read. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var LEVELS = { L: 0, M: 1, Q: 2, H: 3 };
   var FORMAT_BITS = [1, 0, 3, 2];   // L, M, Q, H as written into the format information
 

@@ -1,7 +1,6 @@
 /* Dosta — DOM helpers. User text is only ever set with textContent (DESIGN.md 7.2). */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var PROPS = { value: 1, checked: 1, selected: 1, disabled: 1, hidden: 1, indeterminate: 1 };
   var has = Object.prototype.hasOwnProperty;

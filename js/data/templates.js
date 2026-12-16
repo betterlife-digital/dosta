@@ -1,9 +1,8 @@
 /* Dosta — bill templates and support contacts per country (DESIGN.md 9.2–9.3).
    Template names here are the English master; packs translate them as tpl.bill.<key> and tpl.everyday.<key>.
    Contact names and details are data: never translated, and checked by a person before each release. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var NZ = {
     lastChecked: '2026-11-06',
     bills: [

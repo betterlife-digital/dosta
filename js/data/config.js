@@ -3,9 +3,8 @@
    Leave a url empty ('') to hide that link. Changing the name never touches saved plans or backups.
    
    The example.com addresses are placeholders, so nobody lands on a stranger's page by accident. */
-
+'use strict';
 (function (BR) {
-  'use strict';
 
   BR.config = {
     appName: 'Dosta',

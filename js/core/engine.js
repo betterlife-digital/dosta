@@ -1,8 +1,7 @@
 /* Dosta — the money engine (DESIGN.md section 3).
    Pure functions: no DOM, no storage, no clock. The caller passes "today". */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var D = BR.dates, S = BR.schedule, Money = BR.money;
   var TOL = 1e-6;
 

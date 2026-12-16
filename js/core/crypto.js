@@ -1,8 +1,7 @@
 /* Dosta — password protection with the browser's built-in Web Crypto (DESIGN.md 7.4, 7.5).
    PBKDF2-SHA-256 (600,000 iterations, 16-byte salt) → AES-GCM 256-bit key, new 12-byte IV for every save. */
+'use strict';
 (function (BR) {
-  'use strict';
-
   var ITERATIONS = 600000;
 
   function available() {

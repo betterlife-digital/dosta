@@ -1,8 +1,7 @@
 /* Dosta — User guide content, in plain words. Each topic is a list of blocks:
    p (paragraph), list, example, tip, qa (questions and answers), terms (word list), go (link to a screen). */
+"use strict";
 (function (BR) {
-  "use strict";
-
   BR.guide = [
     {
       id: "big-idea",
