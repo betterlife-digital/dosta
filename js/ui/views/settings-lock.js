@@ -32,13 +32,13 @@
       actions: [
         { label: t('common.cancel') },
         {
-          label: t('lock.enableConfirm'), primary: true,
+          label: t('lock.enableConfirm'), primary: true, keepOpen: true,
           onClick: function (close) {
-            if (busy) return false;
+            if (busy) return;
             C.clearError(pw, err1);
             C.clearError(pw2, err2);
-            if (pw.value.length < 8) { C.showError(pw, err1, t('password.tooShort')); return false; }
-            if (pw.value !== pw2.value) { C.showError(pw2, err2, t('password.mismatch')); return false; }
+            if (pw.value.length < 8) { C.showError(pw, err1, t('password.tooShort')); return; }
+            if (pw.value !== pw2.value) { C.showError(pw2, err2, t('password.mismatch')); return; }
             busy = true;
             setBusy(dlg, true, t('password.working'));
             BR.store.enableLock(pw.value).then(function (r) {
@@ -52,7 +52,6 @@
               close();
               BR.dom.toast(t('lock.turnedOn'));
             });
-            return false;
           }
         }
       ]
@@ -72,9 +71,9 @@
       actions: [
         { label: t('common.cancel') },
         {
-          label: t('lock.disableConfirm'), primary: true,
+          label: t('lock.disableConfirm'), primary: true, keepOpen: true,
           onClick: function (close) {
-            if (busy) return false;
+            if (busy) return;
             C.clearError(pw, err);
             busy = true;
             setBusy(dlg, true, t('password.working'));
@@ -88,7 +87,6 @@
               close();
               BR.dom.toast(t('lock.turnedOff'));
             });
-            return false;
           }
         }
       ]

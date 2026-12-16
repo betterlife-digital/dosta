@@ -92,10 +92,10 @@
     start();
   }
 
-  // dialog({ title, body, actions: [{ label, primary, onClick(close) }] })
+  // dialog({ title, body, actions: [{ label, primary, keepOpen, onClick(close) }] })
   // An onClick that returns false keeps the dialog open (e.g. to show an error).
-  // dialog({ title, body, actions: [{ label, primary, onClick(close) }] })
-  // An onClick that returns false keeps the dialog open (e.g. to show an error).
+  // keepOpen: the dialog always stays open after the click, and onClick calls close() itself when
+  // its work is done (for work that finishes later, such as checking a password).
   function dialog(opts) {
     var openerId = document.activeElement && document.activeElement.id;
     var titleId = uid('dialog-title');
@@ -128,6 +128,7 @@
 
     function run(action) {
       if (action && action.onClick && action.onClick(close) === false) return;
+      if (action && action.keepOpen) return;
       close();
     }
 

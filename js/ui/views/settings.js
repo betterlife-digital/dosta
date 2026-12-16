@@ -42,13 +42,13 @@
       actions: [
         { label: t('common.cancel') },
         {
-          label: t('password.save'), primary: true,
+          label: t('password.save'), primary: true, keepOpen: true,
           onClick: function (close) {
-            if (busy) return false;
+            if (busy) return;
             C.clearError(pw, err1);
             C.clearError(pw2, err2);
-            if (pw.value.length < 8) { C.showError(pw, err1, t('password.tooShort')); return false; }
-            if (pw.value !== pw2.value) { C.showError(pw2, err2, t('password.mismatch')); return false; }
+            if (pw.value.length < 8) { C.showError(pw, err1, t('password.tooShort')); return; }
+            if (pw.value !== pw2.value) { C.showError(pw2, err2, t('password.mismatch')); return; }
             busy = true;
             var submit = dlg.el.querySelector('button[type="submit"]');
             submit.disabled = true;
@@ -65,7 +65,6 @@
               submit.textContent = t('password.save');
               C.showError(pw, err1, t('password.failed'));
             });
-            return false;
           }
         }
       ]
@@ -114,9 +113,9 @@
       actions: [
         { label: t('common.cancel') },
         {
-          label: t('restore.unlock'), primary: true,
+          label: t('restore.unlock'), primary: true, keepOpen: true,
           onClick: function (close) {
-            if (busy) return false;
+            if (busy) return;
             busy = true;
             C.clearError(pw, err);
             var submit = dlg.el.querySelector('button[type="submit"]');
@@ -130,7 +129,6 @@
               close();
               openPreview(r);
             });
-            return false;
           }
         }
       ]
