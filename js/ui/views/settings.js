@@ -44,11 +44,7 @@
         {
           label: t('password.save'), primary: true, keepOpen: true,
           onClick: function (close) {
-            if (busy) return;
-            C.clearError(pw, err1);
-            C.clearError(pw2, err2);
-            if (pw.value.length < 8) { C.showError(pw, err1, t('password.tooShort')); return; }
-            if (pw.value !== pw2.value) { C.showError(pw2, err2, t('password.mismatch')); return; }
+            if (busy || !C.newPasswordOk(pw, err1, pw2, err2)) return;
             busy = true;
             var submit = dlg.el.querySelector('button[type="submit"]');
             submit.disabled = true;

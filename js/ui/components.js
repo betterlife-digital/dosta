@@ -59,6 +59,16 @@
     input.removeAttribute('aria-invalid');
   }
 
+  // A new password and its confirmation (backups and the lock): shows the problem under the right
+  // field and says whether both are fine.
+  function newPasswordOk(pw, err1, pw2, err2) {
+    clearError(pw, err1);
+    clearError(pw2, err2);
+    if (pw.value.length < 8) { showError(pw, err1, t('password.tooShort')); return false; }
+    if (pw.value !== pw2.value) { showError(pw2, err2, t('password.mismatch')); return false; }
+    return true;
+  }
+
   function moneyInput(id, cents) {
     return h('input', {
       type: 'text', id: id, class: 'input input-money',
@@ -170,6 +180,7 @@
     field: field,
     showError: showError,
     clearError: clearError,
+    newPasswordOk: newPasswordOk,
     moneyInput: moneyInput,
     checkboxRow: checkboxRow,
     sameWord: sameWord,
